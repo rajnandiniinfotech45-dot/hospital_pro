@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Add Medical Record - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-file-medical-alt"></i> Add Medical Record</h2>
+            <a href="{{ url_for('medical_records') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Records
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5>Medical Record Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Patient *</label>
+                            <select class="form-select" name="patient_id" required>
+                                <option value="">Select Patient</option>
+                                {% for patient in patients %}
+                                <option value="{{ patient.id }}">{{ patient.first_name }} {{ patient.last_name }} - {{ patient.email }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Doctor *</label>
+                            <select class="form-select" name="doctor_id" required>
+                                <option value="">Select Doctor</option>
+                                {% for doctor in doctors %}
+                                <option value="{{ doctor.id }}">Dr. {{ doctor.first_name }} {{ doctor.last_name }} - {{ doctor.specialization }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Visit Date *</label>
+                        <input type="date" class="form-control" name="visit_date" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Diagnosis *</label>
+                        <textarea class="form-control" name="diagnosis" rows="4" required placeholder="Patient's diagnosis, symptoms observed, test results, etc."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Treatment *</label>
+                        <textarea class="form-control" name="treatment" rows="4" required placeholder="Treatment provided, procedures performed, recommendations, etc."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Prescription</label>
+                        <textarea class="form-control" name="prescription" rows="4" placeholder="Medications prescribed, dosage, frequency, duration, etc."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Additional Notes</label>
+                        <textarea class="form-control" name="notes" rows="3" placeholder="Any additional observations, follow-up instructions, etc."></textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('medical_records') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Medical Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

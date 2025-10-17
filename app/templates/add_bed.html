@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Add Bed - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-bed"></i> Add New Bed</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Bed Number *</label>
+                            <input type="text" name="bed_number" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ward *</label>
+                            <select name="ward" class="form-select" required>
+                                <option value="">Select Ward</option>
+                                <option value="ICU">ICU</option>
+                                <option value="General Ward">General Ward</option>
+                                <option value="Private Room">Private Room</option>
+                                <option value="Pediatric Ward">Pediatric Ward</option>
+                                <option value="Maternity Ward">Maternity Ward</option>
+                                <option value="Emergency Ward">Emergency Ward</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Bed Type *</label>
+                            <select name="bed_type" class="form-select" required>
+                                <option value="">Select Bed Type</option>
+                                <option value="ICU Bed">ICU Bed</option>
+                                <option value="General Bed">General Bed</option>
+                                <option value="Private Bed">Private Bed</option>
+                                <option value="Pediatric Bed">Pediatric Bed</option>
+                                <option value="Maternity Bed">Maternity Bed</option>
+                                <option value="Emergency Bed">Emergency Bed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Daily Rate (Rs.) *</label>
+                            <input type="number" name="daily_rate" class="form-control" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea name="notes" class="form-control" rows="3" placeholder="Any additional notes about the bed..."></textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('beds') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Beds
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Add Bed
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

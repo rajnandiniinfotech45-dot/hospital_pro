@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+
+{% block title %}Patient File - {{ patient.first_name }} {{ patient.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-file-medical"></i> Patient Medical File</h2>
+                <div>
+                    <button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#editFileModal">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button onclick="window.print()" class="btn btn-primary me-2">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <a href="{{ url_for('patient_detail', id=patient.id) }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <!-- Header Section -->
+            <div class="row mb-4">
+                <div class="col-6">
+                    <h4>LMP: {{ patient_file.lmp or '________________' }}</h4>
+                    <h4>EDD: {{ patient_file.edd or '________________' }}</h4>
+                </div>
+                <div class="col-6">
+                    <div class="border p-3">
+                        <h5>Risk Factor:</h5>
+                        <div style="height: 80px;">{{ patient_file.risk_factor or '' }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Obstetric History Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h5>Obst. Hist.:</h5>
+                    <div class="row">
+                        <div class="col-3">
+                            <strong>G P A L</strong>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-2">G1: {{ patient_file.g1 or '________' }}</div>
+                        <div class="col-2">G2: {{ patient_file.g2 or '________' }}</div>
+                        <div class="col-2">G3: {{ patient_file.g3 or '________' }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab Tests Section -->
+            <div class="row mb-4">
+                <div class="col-6">
+                    <div class="mb-2">Hb.: {{ patient_file.hb or '________________' }}</div>
+                    <div class="mb-2">Bld.Group: {{ patient_file.bld_group or '________________' }}</div>
+                    <div class="mb-2">HIV: {{ patient_file.hiv or '________________' }}</div>
+                    <div class="mb-2">HbsAg.: {{ patient_file.hbsag or '________________' }}</div>
+                    <div class="mb-2">BSL: {{ patient_file.bsl or '________________' }}</div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-2">Urine: {{ patient_file.urine or '________________' }} USG: {{ patient_file.usg or '________________' }}</div>
+                    <div class="mb-2">VDRL: {{ patient_file.vdrl or '________________' }}</div>
+                    <div class="mb-2">Inj.T.T.: 1) {{ patient_file.inj_tt_1 or '________________' }}</div>
+                    <div class="mb-2">2) {{ patient_file.inj_tt_2 or '________________' }}</div>
+                    <div class="mb-2">TSH: {{ patient_file.tsh or '________________' }}</div>
+                </div>
+            </div>
+
+            <!-- Antenatal Record Table -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="bg-secondary text-white p-2 text-center flex-grow-1 mb-0">ANTENATAL RECORD</h4>
+                    <button type="button" class="btn btn-success ms-2" data-bs-toggle="modal" data-bs-target="#addAntenatalModal">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Complaints</th>
+                            <th>Weight</th>
+                            <th>B.P.</th>
+                            <th>PA/PV</th>
+                            <th>Presentation</th>
+                            <th>FHS</th>
+                            <th>Treatment Advice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in antenatal_records %}
+                        <tr>
+                            <td>{{ record.record_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ record.complaints or '' }}</td>
+                            <td>{{ record.weight or '' }}</td>
+                            <td>{{ record.bp or '' }}</td>
+                            <td>{{ record.pa_pv or '' }}</td>
+                            <td>{{ record.presentation or '' }}</td>
+                            <td>{{ record.fhs or '' }}</td>
+                            <td>{{ record.treatment_advice or '' }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% for i in range(12 - antenatal_records|length) %}
+                        <tr>
+                            <td style="height: 40px;"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Discharge Card Section -->
+            <div class="mb-4">
+                <h4 class="bg-secondary text-white p-2 text-center">Discharge Card</h4>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="mb-3">DOA: ________________________________</div>
+                        <div class="mb-3">Delivered On: ________________________________</div>
+                        <div class="mb-3">Nature Of Delivery: ________________________________</div>
+                        <div class="mb-3">Sex: ________________________________</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-3">DOD: ________________________________</div>
+                        <div class="mb-3">Time Of Birth: ________________________________</div>
+                        <div class="mb-3"></div>
+                        <div class="mb-3">Wt.: ________________________________</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Information Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h4 class="bg-primary text-white p-2">PATIENT INFORMATION</h4>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-2"><strong>Name:</strong> {{ patient.first_name }} {{ patient.last_name }}</div>
+                            <div class="mb-2"><strong>Phone:</strong> {{ patient.phone }}</div>
+                            <div class="mb-2"><strong>Date of Birth:</strong> {{ patient.date_of_birth.strftime('%Y-%m-%d') }}</div>
+                            <div class="mb-2"><strong>Blood Type:</strong> {{ patient.blood_type or 'Not specified' }}</div>
+                            <div class="mb-2"><strong>Patient Type:</strong> {{ patient.patient_type or 'OPD' }}</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-2"><strong>Email:</strong> {{ patient.email or 'Not provided' }}</div>
+                            <div class="mb-2"><strong>Gender:</strong> {{ patient.gender.title() }}</div>
+                            <div class="mb-2"><strong>Emergency Contact:</strong> {{ patient.emergency_contact or 'Not specified' }}</div>
+                            <div class="mb-2"><strong>Address:</strong> {{ patient.address }}</div>
+                        </div>
+                    </div>
+                    {% if patient.medical_history %}
+                    <div class="mt-3">
+                        <strong>Medical History:</strong>
+                        <p>{{ patient.medical_history }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Medical Records Section -->
+            {% if medical_records %}
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h4 class="bg-success text-white p-2">MEDICAL RECORDS</h4>
+                    {% for record in medical_records %}
+                    <div class="border p-3 mb-3">
+                        <div class="row">
+                            <div class="col-6">
+                                <strong>Date:</strong> {{ record.visit_date.strftime('%Y-%m-%d') }}<br>
+                                <strong>Doctor:</strong> Dr. {{ record.doctor.first_name }} {{ record.doctor.last_name }}<br>
+                                <strong>Specialization:</strong> {{ record.doctor.specialization }}
+                            </div>
+                            <div class="col-6">
+                                <strong>Diagnosis:</strong> {{ record.diagnosis }}<br>
+                                <strong>Treatment:</strong> {{ record.treatment }}
+                            </div>
+                        </div>
+                        {% if record.prescription %}
+                        <div class="mt-2">
+                            <strong>Prescription:</strong><br>
+                            {{ record.prescription }}
+                        </div>
+                        {% endif %}
+                        {% if record.notes %}
+                        <div class="mt-2">
+                            <strong>Notes:</strong> {{ record.notes }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Edit Patient File Modal -->
+<div class="modal fade" id="editFileModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Patient Medical File</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">LMP</label>
+                            <input type="text" class="form-control" name="lmp" value="{{ patient_file.lmp or '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">EDD</label>
+                            <input type="text" class="form-control" name="edd" value="{{ patient_file.edd or '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Risk Factor</label>
+                        <textarea class="form-control" name="risk_factor" rows="3">{{ patient_file.risk_factor or '' }}</textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">G1</label>
+                            <input type="text" class="form-control" name="g1" value="{{ patient_file.g1 or '' }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">G2</label>
+                            <input type="text" class="form-control" name="g2" value="{{ patient_file.g2 or '' }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">G3</label>
+                            <input type="text" class="form-control" name="g3" value="{{ patient_file.g3 or '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Hb</label>
+                            <input type="text" class="form-control" name="hb" value="{{ patient_file.hb or '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Blood Group</label>
+                            <input type="text" class="form-control" name="bld_group" value="{{ patient_file.bld_group or '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">HIV</label>
+                            <input type="text" class="form-control" name="hiv" value="{{ patient_file.hiv or '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">HbsAg</label>
+                            <input type="text" class="form-control" name="hbsag" value="{{ patient_file.hbsag or '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">BSL</label>
+                            <input type="text" class="form-control" name="bsl" value="{{ patient_file.bsl or '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">TSH</label>
+                            <input type="text" class="form-control" name="tsh" value="{{ patient_file.tsh or '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Urine</label>
+                            <input type="text" class="form-control" name="urine" value="{{ patient_file.urine or '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">USG</label>
+                            <input type="text" class="form-control" name="usg" value="{{ patient_file.usg or '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">VDRL</label>
+                            <input type="text" class="form-control" name="vdrl" value="{{ patient_file.vdrl or '' }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Inj.T.T. 1)</label>
+                            <input type="text" class="form-control" name="inj_tt_1" value="{{ patient_file.inj_tt_1 or '' }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Inj.T.T. 2)</label>
+                            <input type="text" class="form-control" name="inj_tt_2" value="{{ patient_file.inj_tt_2 or '' }}">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Antenatal Record Modal -->
+<div class="modal fade" id="addAntenatalModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Antenatal Record</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST">
+                <input type="hidden" name="antenatal_record" value="1">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date *</label>
+                            <input type="date" class="form-control" name="record_date" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Weight</label>
+                            <input type="text" class="form-control" name="weight">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">B.P.</label>
+                            <input type="text" class="form-control" name="bp">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">FHS</label>
+                            <input type="text" class="form-control" name="fhs">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">PA/PV</label>
+                            <input type="text" class="form-control" name="pa_pv">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Presentation</label>
+                            <input type="text" class="form-control" name="presentation">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Complaints</label>
+                        <textarea class="form-control" name="complaints" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Treatment Advice</label>
+                        <textarea class="form-control" name="treatment_advice" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .btn, .d-flex .btn {
+        display: none !important;
+    }
+    
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    body {
+        font-size: 12px;
+    }
+    
+    .table {
+        font-size: 11px;
+    }
+    
+    .container-fluid {
+        padding: 0;
+    }
+}
+</style>
+{% endblock %}

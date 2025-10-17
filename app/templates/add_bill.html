@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Create Bill - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-receipt"></i> Create New Bill</h2>
+            <a href="{{ url_for('billing') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Billing
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5>Bill Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Patient *</label>
+                            <select class="form-select" name="patient_id" required>
+                                <option value="">Select Patient</option>
+                                {% for patient in patients %}
+                                <option value="{{ patient.id }}">{{ patient.first_name }} {{ patient.last_name }} - {{ patient.email }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Related Appointment</label>
+                            <select class="form-select" name="appointment_id">
+                                <option value="">Select Appointment (Optional)</option>
+                                {% for appointment in appointments %}
+                                <option value="{{ appointment.id }}">{{ appointment.appointment_date.strftime('%Y-%m-%d') }} - Dr. {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Total Amount (Rs.) *</label>
+                            <input type="number" class="form-control" name="total_amount" step="0.01" min="0" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Bill Date *</label>
+                            <input type="date" class="form-control" name="bill_date" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Due Date *</label>
+                            <input type="date" class="form-control" name="due_date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Bill Items/Description</label>
+                        <textarea class="form-control" name="items" rows="6" placeholder="List of services, medicines, procedures, etc.&#10;Example:&#10;Consultation Fee - Rs.500&#10;Blood Test - Rs.250&#10;Medicine - Rs.125"></textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('billing') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Bill
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

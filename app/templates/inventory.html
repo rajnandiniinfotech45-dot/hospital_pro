@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-pills"></i> Medicine Inventory</h2>
+            <a href="{{ url_for('add_medicine') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add Medicine
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Medicine Stock</h5>
+            </div>
+            <div class="card-body">
+                {% if medicines %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Manufacturer</th>
+                                <th>Stock</th>
+                                <th>Unit Price</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for medicine in medicines %}
+                            <tr>
+                                <td>{{ medicine.name }}</td>
+                                <td>{{ medicine.category }}</td>
+                                <td>{{ medicine.manufacturer or 'N/A' }}</td>
+                                <td>
+                                    <span class="badge bg-{% if medicine.stock_quantity < 10 %}danger{% elif medicine.stock_quantity < 50 %}warning{% else %}success{% endif %}">
+                                        {{ medicine.stock_quantity }}
+                                    </span>
+                                </td>
+                                <td>{{ medicine.unit_price|currency }}</td>
+                                <td>
+                                    {% if medicine.expiry_date %}
+                                        {{ medicine.expiry_date.strftime('%Y-%m-%d') }}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if medicine.stock_quantity == 0 %}
+                                        <span class="badge bg-danger">Out of Stock</span>
+                                    {% elif medicine.stock_quantity < 10 %}
+                                        <span class="badge bg-warning">Low Stock</span>
+                                    {% else %}
+                                        <span class="badge bg-success">In Stock</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-pills fa-3x text-muted mb-3"></i>
+                    <h5>No medicines in inventory</h5>
+                    <p class="text-muted">Start by adding medicines to the inventory.</p>
+                    <a href="{{ url_for('add_medicine') }}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add First Medicine
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
